@@ -63,8 +63,8 @@ input,select,button{font:inherit;border-radius:10px;padding:12px;border:1px soli
 <header class="head"><div class="brand"><div class="logo">⚽</div><div><h1>PELADA ONLINE</h1><div class="sub">Lista automática • ordem de chegada</div></div></div><div class="clock"><div id="weekday" style="font-size:18px;text-transform:capitalize">Carregando dia da semana...</div><div id="clock">--/--/---- --:--:--</div><div class="sub">Horário de Natal – RN</div></div></header>
 <div class="notice warn" style="text-align:center;font-size:15px;padding:16px;margin:0 0 18px">
   📢 <strong>AVISO IMPORTANTE</strong><br>
-  A lista estará disponível para colocar nomes a partir de <strong>segunda-feira, às 12h00</strong>.<br>
-  Aos domingos, à meia-noite, a fila será zerada automaticamente.
+  As inscrições ficam abertas de <strong>segunda-feira, às 12h00, até domingo, às 23h58</strong> (horário de Brasília).<br>
+  Aos domingos, às 23h59, as inscrições serão encerradas. Na segunda-feira, às 00h00, a fila será zerada automaticamente e permanecerá fechada até 12h00.
 </div>
 <section class="cards">
  <div class="card"><div class="muted">Jogadores na fila</div><div class="metric" id="count">0/25</div></div>
@@ -123,7 +123,7 @@ window.supabaseReady.then(async () => {
       $('statusNotice').className = 'notice ' + (isOpen ? 'good' : 'closed');
       $('statusNotice').textContent = isOpen
         ? '🟢 LISTA ABERTA para inscrições.'
-        : '🔒 LISTA FECHADA. Abertura segunda às 09:00 e encerramento sábado às 21:00.';
+        : '🔒 LISTA FECHADA. Inscrições de segunda às 12:00 até domingo às 23:58. A fila é zerada automaticamente na segunda às 00:00.';
       $('keeperNotice').style.display = keepers === 0 ? 'block' : 'none';
       $('joinBtn').disabled = !isOpen || count >= 25;
     } catch (error) {
